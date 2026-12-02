@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>packOS offline Vault</title><meta name="robots" content="noindex">
+<style>body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:#f6f7f9;color:#16181D;text-align:center}a{color:#067A6F;font-weight:600}</style>
+</head><body><p id="msg">Opening the offline Vault install page…<br><a id="a" href="../?stay">Back to the demo links</a></p>
+<script>
+fetch('../links.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { location.replace(j.tablets); })
+  .catch(function () { document.getElementById('msg').textContent = 'Could not load the link. Refresh in a minute.'; });
+</script>
+</body></html>

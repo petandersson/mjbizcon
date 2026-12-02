@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>packOS × Calyx demo</title><meta name="robots" content="noindex">
+<style>
+:root{--ink:#16181D;--mute:#5b6474;--line:#dfe3ea;--bg:#f6f7f9;--teal:#05C6B8}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+main{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:440px;width:100%;text-align:center}
+h1{font-size:22px;margin:0 0 6px}p{color:var(--mute);margin:0 0 18px}
+a.btn{display:block;text-decoration:none;font-weight:600;border-radius:12px;padding:14px;margin:10px 0;border:1px solid var(--line);color:var(--ink)}
+a.btn.primary{background:var(--teal);border-color:var(--teal)}
+small{color:var(--mute)}
+</style></head><body><main>
+<h1>packOS × Calyx demo</h1>
+<p id="msg">Opening the demo…</p>
+<a class="btn primary" id="demo" href="#">Open the guided demo</a>
+<a class="btn" id="tablets" href="#">Install the offline Vault (tablets)</a>
+<small>If the demo doesn't open, wait a few minutes and refresh this page.</small>
+</main>
+<script>
+(function () {
+  var go = !/[?&]stay\b/.test(location.search);
+  fetch('links.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    document.getElementById('demo').href = j.demo;
+    document.getElementById('tablets').href = j.tablets;
+    document.getElementById('msg').textContent = 'Tap a button if nothing happens.';
+    if (go) location.replace(j.demo);
+  }).catch(function () { document.getElementById('msg').textContent = 'Could not load the demo link. Refresh in a minute.'; });
+})();
+</script>
+</body></html>
